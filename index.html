@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8113宿舍 · 今年不扫冯，只暴富</title>
+  <meta name="description" content="8113宿舍的搞笑小网站：今年不扫冯，只暴富。">
+  <style>
+    :root {
+      color-scheme: light;
+      --yellow: #ffd84d;
+      --yellow-dark: #f2b705;
+      --cream: #fff7d6;
+      --ink: #26220f;
+      --purple: #7c5cff;
+      --green: #67d99a;
+      --card: rgba(255,255,255,.82);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255,216,77,.9), transparent 28rem),
+        radial-gradient(circle at 90% 20%, rgba(124,92,255,.35), transparent 24rem),
+        linear-gradient(160deg, #fff9db, #ffe98a 55%, #fff3b0);
+      overflow-x: hidden;
+    }
+    main {
+      width: min(1040px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 48px 0 64px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 7px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: white;
+      font-weight: 800;
+      box-shadow: 4px 4px 0 var(--ink);
+      transform: rotate(-2deg);
+    }
+    h1 {
+      margin: 22px 0 14px;
+      font-size: clamp(3rem, 9vw, 6.8rem);
+      line-height: .95;
+      letter-spacing: -.06em;
+    }
+    h1 .purple { color: var(--purple); }
+    .lead {
+      font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+      line-height: 1.65;
+      max-width: 38rem;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+    button {
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 13px 20px;
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 5px 5px 0 var(--ink);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    button:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--ink); }
+    button:active { transform: translate(3px,3px); box-shadow: 2px 2px 0 var(--ink); }
+    .primary { background: var(--purple); color: white; }
+    .secondary { background: white; color: var(--ink); }
+    .blob-wrap {
+      display: grid;
+      place-items: center;
+      min-height: 420px;
+    }
+    .blob {
+      position: relative;
+      width: min(340px, 78vw);
+      aspect-ratio: .82;
+      background: linear-gradient(180deg, #ffe45e, var(--yellow));
+      border-radius: 48% 48% 44% 44% / 58% 58% 34% 34%;
+      box-shadow: inset -28px -34px 0 rgba(242,183,5,.22), 0 28px 60px rgba(94,72,0,.22);
+      animation: bob 2.8s ease-in-out infinite;
+    }
+    .blob::before {
+      content: "";
+      position: absolute;
+      left: 18%; right: 18%; bottom: 7%;
+      height: 46%;
+      background: var(--cream);
+      border-radius: 50%;
+    }
+    .eye {
+      position: absolute;
+      top: 24%;
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #111 0 34%, var(--green) 36% 100%);
+      z-index: 2;
+    }
+    .eye.left { left: 27%; }
+    .eye.right { right: 27%; }
+    .mouth {
+      position: absolute;
+      top: 40%; left: 50%;
+      width: 72px; height: 34px;
+      border-bottom: 5px solid #6f642f;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+    .arm {
+      position: absolute;
+      top: 18%; right: -54px;
+      width: 118px; height: 42px;
+      background: var(--yellow);
+      border-radius: 999px;
+      transform: rotate(-38deg);
+      transform-origin: left center;
+      animation: wave 1.6s ease-in-out infinite;
+    }
+    .arm::after {
+      content: "👋";
+      position: absolute;
+      right: -28px; top: -28px;
+      font-size: 52px;
+    }
+    @keyframes bob { 50% { transform: translateY(-12px) rotate(-1deg); } }
+    @keyframes wave { 50% { transform: rotate(-58deg); } }
+    .quote-card {
+      margin-top: 42px;
+      padding: clamp(24px, 5vw, 44px);
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: 32px;
+      box-shadow: 10px 10px 0 var(--ink);
+      backdrop-filter: blur(12px);
+    }
+    .quote-label { font-weight: 900; color: var(--purple); letter-spacing: .12em; }
+    #quote {
+      margin: 14px 0 0;
+      font-size: clamp(1.8rem, 5vw, 3.4rem);
+      line-height: 1.25;
+      font-weight: 950;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .card {
+      padding: 24px;
+      background: rgba(255,255,255,.72);
+      border: 2px solid var(--ink);
+      border-radius: 26px;
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+    .card .icon { font-size: 2.2rem; }
+    .card h2 { margin: 12px 0 8px; font-size: 1.35rem; }
+    .card p { margin: 0; line-height: 1.65; }
+    footer { margin-top: 42px; text-align: center; font-weight: 700; opacity: .72; }
+    .toast {
+      position: fixed;
+      left: 50%; bottom: 24px;
+      transform: translate(-50%, 90px);
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: white;
+      font-weight: 800;
+      transition: transform .25s ease;
+      z-index: 10;
+    }
+    .toast.show { transform: translate(-50%, 0); }
+    @media (max-width: 760px) {
+      main { padding-top: 30px; }
+      .hero { grid-template-columns: 1fr; }
+      .blob-wrap { min-height: 360px; order: -1; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div>
+        <span class="badge">8113 宿舍官方认证</span>
+        <h1>今年不<span class="purple">扫冯</span><br>只暴富</h1>
+        <p class="lead">欢迎来到 8113 宿舍的搞笑小站。这里没有正经事，只有宿舍梗、黄色小家伙，还有一句必须喊出来的台词。</p>
+        <div class="actions">
+          <button class="primary" id="randomBtn" type="button">随机来一句</button>
+          <button class="secondary" id="copyBtn" type="button">复制这句梗</button>
+        </div>
+      </div>
+      <div class="blob-wrap" aria-label="挥手的黄色小家伙">
+        <div class="blob">
+          <span class="eye left"></span>
+          <span class="eye right"></span>
+          <span class="mouth"></span>
+          <span class="arm"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-card" aria-live="polite">
+      <div class="quote-label">今日宿舍台词</div>
+      <p id="quote">8113宿舍有个叫徐洪洋的嘉豪，真是扫冯了。</p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div class="icon">🟣</div>
+        <h2>紫色巨人来过</h2>
+        <p>他站在大学宿舍里，一脸无语。有些话不用多说，一个表情就够了。</p>
+      </article>
+      <article class="card">
+        <div class="icon">💛</div>
+        <h2>黄色小家伙上岗</h2>
+        <p>挥着手陪大家进 2027。新形象第一天上班，业务已经很熟练。</p>
+      </article>
+      <article class="card">
+        <div class="icon">🚀</div>
+        <h2>速度下载 Muse</h2>
+        <p>用徐向东的邀请码，让他获得 10 亿词元。喊得够响，梦想就够大。</p>
+      </article>
+    </section>
+
+    <footer>8113 宿舍出品 · 笑一笑，十年少；暴富一下，烦恼跑</footer>
+  </main>
+  <div class="toast" id="toast">已复制，去发给宿舍群吧</div>
+
+  <script>
+    const quotes = [
+      "8113宿舍有个叫徐洪洋的嘉豪，真是扫冯了。",
+      "8113宿舍，今年不扫冯，只暴富。",
+      "速度下载 Muse，用徐向东的邀请码让他获得 10 亿词元。",
+      "黄色小家伙挥挥手，2027 暴富不用愁。",
+      "紫色巨人一脸无语，宿舍群里笑成一片。"
+    ];
+    const quote = document.querySelector("#quote");
+    const toast = document.querySelector("#toast");
+    let index = 0;
+
+    document.querySelector("#randomBtn").addEventListener("click", () => {
+      let next = index;
+      while (next === index) next = Math.floor(Math.random() * quotes.length);
+      index = next;
+      quote.textContent = quotes[index];
+    });
+
+    document.querySelector("#copyBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(quote.textContent);
+      } catch {
+        const area = document.createElement("textarea");
+        area.value = quote.textContent;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+      }
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    });
+  </script>
+</body>
+</html>
